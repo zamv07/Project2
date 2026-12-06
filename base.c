@@ -1,4 +1,3 @@
-
 #include <stdio.h>
 #include <string.h>
 
@@ -9,31 +8,32 @@ int  left_part;
 char letters[26];
 int  count;
 int  all[91];
+int  used[10]; 
 
-int perevod(char* w, int n) 
+int perevod(char* w, int n)
 {
     int v = 0;
-    for (int i = 0; i < n; i++) 
+    for (int i = 0; i < n; i++)
     {
         v = v * 10 + all[(int)w[i]];
     }
     return v;
 }
 
-int check(void) 
+int check(void)
 {
-    for (int i = 0; i < count; i++) 
+    for (int i = 0; i < count; i++)
     {
-        for (int j = i + 1; j < count; j++) 
+        for (int j = i + 1; j < count; j++)
         {
-            if (all[(int)letters[i]] == all[(int)letters[j]]) 
+            if (all[(int)letters[i]] == all[(int)letters[j]])
             {
                 return 0;
             }
         }
     }
 
-    for (int i = 0; i < number; i++) 
+    for (int i = 0; i < number; i++)
     {
         if (all[(int)rebus[i][0]] == 0)
         {
@@ -49,7 +49,7 @@ int check(void)
     return sum == perevod(rebus[left_part], word_len[left_part]);
 }
 
-int solve(int i) 
+int solve(int i)
 {
     if (i == count)
     {
@@ -57,11 +57,20 @@ int solve(int i)
     }
     for (int d = 0; d <= 9; d++)
     {
+        if (used[d]) 
+        {
+            continue;
+        }
+
+        used[d] = 1; 
         all[(int)letters[i]] = d;
+
         if (solve(i + 1) == 1)
         {
             return 1;
         }
+
+        used[d] = 0;
     }
     return 0;
 }
@@ -136,6 +145,15 @@ char* mainpart(const char* stroka)
         }
     }
 
+    for (int i = 0; i < 91; i++) 
+    {
+        all[i] = -1;
+    }
+    for (int i = 0; i < 10; i++)
+    {
+        used[i] = 0;
+    }
+
     if (!solve(0))
     {
         return NULL;
@@ -171,11 +189,11 @@ int main(int argc, char** argv)
         }
 
         char* res = mainpart(line);
-        if (res) 
+        if (res)
         {
             printf("%s\n", res);
         }
-        else 
+        else
         {
             printf("not solution\n");
         }
@@ -183,6 +201,3 @@ int main(int argc, char** argv)
     fclose(f);
     return 0;
 }
-
-
-
