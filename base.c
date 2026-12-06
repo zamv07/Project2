@@ -7,8 +7,9 @@ int  number;
 int  left_part;
 char letters[26];
 int  count;
-int  all[26];   
-int  used[10]; 
+int  all[26];
+int  used[10];
+long long let_weight[26];
 
 int perevod(char* w, int n)
 {
@@ -63,14 +64,13 @@ int solve(int i)
         }
 
         used[d] = 1;
-      
+
         all[letters[i] - 'A'] = d;
 
         if (solve(i + 1) == 1)
         {
             return 1;
         }
-
         used[d] = 0;
     }
     return 0;
@@ -149,10 +149,42 @@ char* mainpart(const char* stroka)
     for (int i = 0; i < 26; i++)
     {
         all[i] = -1;
+        let_weight[i] = 0; 
     }
     for (int i = 0; i < 10; i++)
     {
         used[i] = 0;
+    }
+
+    
+    for (int wi = 0; wi < number; wi++)
+    {
+        long weight = 1;
+      
+        for (int ci = word_len[wi] - 1; ci >= 0; ci--)
+        {
+            char ch = rebus[wi][ci];
+            let_weight[ch - 'A'] += weight;
+            weight *= 10;
+        }
+    }
+
+   
+    for (int i = 0; i < count - 1; i++)
+    {
+        for (int j = i + 1; j < count; j++)
+        {
+            int a = letters[i] - 'A';
+            int b = letters[j] - 'A';
+
+            
+            if (let_weight[a] < let_weight[b])
+            {
+                char tmp = letters[i];
+                letters[i] = letters[j];
+                letters[j] = tmp;
+            }
+        }
     }
 
     if (!solve(0))
