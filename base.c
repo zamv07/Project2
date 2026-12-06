@@ -7,7 +7,7 @@ int  number;
 int  left_part;
 char letters[26];
 int  count;
-int  all[91];
+int  all[26];   
 int  used[10]; 
 
 int perevod(char* w, int n)
@@ -15,7 +15,7 @@ int perevod(char* w, int n)
     int v = 0;
     for (int i = 0; i < n; i++)
     {
-        v = v * 10 + all[(int)w[i]];
+        v = v * 10 + all[w[i] - 'A'];
     }
     return v;
 }
@@ -26,7 +26,7 @@ int check(void)
     {
         for (int j = i + 1; j < count; j++)
         {
-            if (all[(int)letters[i]] == all[(int)letters[j]])
+            if (all[letters[i] - 'A'] == all[letters[j] - 'A'])
             {
                 return 0;
             }
@@ -35,7 +35,7 @@ int check(void)
 
     for (int i = 0; i < number; i++)
     {
-        if (all[(int)rebus[i][0]] == 0)
+        if (all[rebus[i][0] - 'A'] == 0)
         {
             return 0;
         }
@@ -57,13 +57,14 @@ int solve(int i)
     }
     for (int d = 0; d <= 9; d++)
     {
-        if (used[d]) 
+        if (used[d])
         {
             continue;
         }
 
-        used[d] = 1; 
-        all[(int)letters[i]] = d;
+        used[d] = 1;
+      
+        all[letters[i] - 'A'] = d;
 
         if (solve(i + 1) == 1)
         {
@@ -145,7 +146,7 @@ char* mainpart(const char* stroka)
         }
     }
 
-    for (int i = 0; i < 91; i++) 
+    for (int i = 0; i < 26; i++)
     {
         all[i] = -1;
     }
@@ -164,7 +165,7 @@ char* mainpart(const char* stroka)
     {
         if (stroka[i] >= 'A' && stroka[i] <= 'Z')
         {
-            ans[p++] = '0' + all[(int)stroka[i]];
+            ans[p++] = '0' + all[stroka[i] - 'A'];
         }
         else
         {
